@@ -2,10 +2,15 @@
 
 A testnet demo. An AI agent buys a resource over x402. The payment is a classic XRP Ledger
 payment. A small payment releases by itself. A payment over a cap waits until a person
-approves it on a Ledger device. A payment that matches a hard block cannot be approved by anyone.
+approves it on a Ledger device (an emulated one in every recorded run). A payment that matches a hard block cannot be approved by anyone.
+
+**Speculos emulator, no physical hardware.** Every device result in this repository comes from the Speculos emulator or from a software key.
+No physical Ledger device took part. Ledger does not make, endorse or support this project.
 
 **This is a demo, not a product.** Read [Limits](#limits) before you reuse any of it.
 Testnet only. Do not point it at mainnet.
+
+**Evidence:** [`evidence/payment-clear-signing/`](evidence/payment-clear-signing/MEASUREMENT-NOTE.md) holds emulator screenshots of what the XRP app shows for a `Payment` on three touch models.
 
 ## What it does
 
