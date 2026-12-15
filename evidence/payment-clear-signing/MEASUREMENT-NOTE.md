@@ -38,7 +38,7 @@ not which fields appear.
 - **`Payment` only.** No other transaction type was tested for this note.
 - **One transaction.** One memo. A different field mix may page differently.
 - **No ledger result.** The transactions were not submitted. Signatures were produced and discarded.
-- **Not independent.** The author's own scripts produced the captures. Nobody else has repeated them.
+- **Not independent.** The author's own scripts produced the captures. No one outside the author has repeated them, as far as the author knows.
 - Whether this display is enough for a person to approve a payment is a judgement this note does not settle.
 
 ## Setup
@@ -47,7 +47,7 @@ not which fields appear.
 |---|---|
 | Emulator | Speculos, image `sha256:028d1e368244631578537e7ca50b6f13ca2932b5f3fd220627289b559c07a886` |
 | Application | `app-xrp` 2.8.2 on all three models |
-| Account | the Speculos default test account `ra7Zr8ddy9tB88RaXL8B87YkqhEJG2vkAJ` (public test seed, no funds) |
+| Account | the Speculos default test account `ra7Zr8ddy9tB88RaXL8B87YkqhEJG2vkAJ` (a public test seed: never use it for real funds) |
 | Derivation path | `44'/144'/0'/0/0` |
 | Serialization | `ripple-binary-codec` 2.11.0 |
 | Host library | `@ledgerhq/hw-app-xrp` 6.38.0 over `@ledgerhq/hw-transport-node-speculos-http` 6.36.7 |
@@ -58,7 +58,9 @@ not which fields appear.
 | Stax | `stax` | 400x672 | `d50fb4f3eab9478251417f9d69b2d3d2e0533da7ea50c63764990728d1d3bd3b` |
 | Apex P | `apex_p` | 300x400 | `ea1645e392b27fefd010e46c26222f3fb7bb78c698fb981dabcb2c6ab7962e56` |
 
-The application binary is not in this repository. Get it from Ledger's build.
+**Copied, not rechecked.** The image digest, the `app.sha256` values and the library versions in this section are copied from the author's earlier notes. They were **not recomputed** for this repository. The application binaries are not here, so the hashes cannot be recomputed from this repository.
+
+The application binary is not in this repository.
 
 ## Files
 
@@ -72,12 +74,16 @@ Each model has its own folder: `flex/`, `stax/` and `apex-p/`.
 
 ## Repeat a capture
 
-`capture.cjs` needs `@ledgerhq/hw-app-xrp`, `@ledgerhq/hw-transport-node-speculos-http` and `ripple-binary-codec`.
-This repository does not list them as dependencies. Install them in a separate folder, start a Speculos container for the
-model you want with the XRP application, then run:
+`@ledgerhq/hw-app-xrp` 6.38.0, `@ledgerhq/hw-transport-node-speculos-http` 6.36.7 and `ripple-binary-codec` 2.11.0 are
+dev dependencies of this repository, pinned to those versions. Run `npm install` in the repository root. Then start a
+Speculos container for the model you want with the XRP application, and run this in `evidence/payment-clear-signing/flex/`:
 
 ```
 MODEL=stax PORT=5002 node capture.cjs
 ```
 
-The script presses the buttons through Speculos's HTTP API. No person touches a screen.
+The script presses the buttons through Speculos's HTTP API. No person touches a screen. It writes its screenshots to `shots-<model>/` beside the script.
+
+- **Checked for this repository:** with these packages, the script's `encode()` reproduces `unsigned-tx.hex` byte for byte.
+- **Not checked for this repository:** the script was not run against an emulator again, so the screenshots here come from the original run.
+- The maintainer has deprecated `@ledgerhq/hw-transport-node-speculos-http`. `npm install` prints a warning.
