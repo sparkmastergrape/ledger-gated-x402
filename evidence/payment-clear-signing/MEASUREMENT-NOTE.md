@@ -62,9 +62,41 @@ not which fields appear.
 
 The application binary is not in this repository.
 
+## A second set: the unreleased master build
+
+A second set of captures is in `app-master-2026-12-10/`, one folder per model. It uses a **newer, unreleased** build of the
+XRP application. It is not 2.8.2. Do not mix it with the first set.
+
+**Speculos emulator, no physical hardware.** This set is also emulated.
+
+| Item | Value |
+|---|---|
+| Source | CI artifact `compiled_app_binaries` (id 16418176728) of `LedgerHQ/app-xrp`, master at commit `975d4e6b9b`, built 2026-12-10 |
+| Zip | 861,951 bytes, SHA-256 `edd4f6e13fd75cbc0912cc1ec6ea4d050c5f2a666e82c0aa21a3938e2deb7d2d` |
+| Version | the source at that commit says 2.10.1, which the upstream changelog marks "Unreleased". The ELF itself was not checked for a version string |
+| Emulator | the same Speculos image as above, run headless with the default test seed |
+| Host library | the same capture script and pinned packages as above |
+
+| Model | `app.sha256` as written by Ledger's CI (not recomputed here) |
+|---|---|
+| Flex | `4725e8428ce60757e8723584173a56b277a68f54b6bde4b7ed00c942d2c1269c` |
+| Stax | `3c88dec07c6ba51334a5b6aca99a7a228e79d1bdf3298fe5c3d004e844d1b0c9` |
+| Apex P | `6e2848a0603366cffa8132348670d42f39a2a03ea67bbaf9b9a30a2042f134b8` |
+
+**What matches the first set:** the same transaction, the same ten fields shown in full, the same 5 review pages, the same
+page packing on each model, and `Reject` on every review page.
+
+**What differs:** the titles. Page 1 reads "Review transaction to send XRP". Page 5 reads "Sign transaction to send XRP?".
+The first set reads "Review transaction" and "Sign transaction?".
+
+- All three runs returned the same 71-byte signature. It was produced and discarded.
+- `unsigned-tx.json` and `unsigned-tx.hex` are not repeated. The transaction is identical to the first set.
+- This is a CI build of a branch, not a tagged release. A released 2.10.x build may differ.
+- The captures were run once per model. Nobody else has repeated them, as far as the author knows.
+
 ## Files
 
-Each model has its own folder: `flex/`, `stax/` and `apex-p/`.
+Each model has its own folder: `flex/`, `stax/` and `apex-p/`. The first set is at this level. The second set repeats the same three folders inside `app-master-2026-12-10/`.
 
 - `NN-*.png`: the emulator screenshots, in page order, named for the fields they carry.
 - `screens.json`: the screen text as the emulator reports it. Its `file` entries (`01.png`, `02.png` and so on) are the
